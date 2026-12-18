@@ -47,6 +47,7 @@ class udm_sbi_helper : public sbi_helper {
       const std::string& supi);
   static std::string get_udr_authentication_status_uri(const std::string& supi);
   static std::string get_udr_amf_3gpp_registration_uri(const std::string& supi);
+  static std::string get_udr_lcs_privacy_data_uri(const std::string& supi);
   static std::string get_udm_ueau_base();
   static std::string get_udm_ee_base();
   static std::string get_ee_subscription_location(

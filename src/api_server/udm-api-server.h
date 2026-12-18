@@ -35,6 +35,7 @@
 #include "DeleteEESubscriptionApiImpl.h"
 #include "GPSIToSUPITranslationApiImpl.h"
 #include "GenerateAuthDataApiImpl.h"
+#include "LCSPrivacySubscriptionDataRetrievalApiImpl.h"
 #include "GroupIdentifiersApiImpl.h"
 #include "ProvidingAcknowledgementOfSteeringOfRoamingApiImpl.h"
 #include "ProvidingAcknowledgementOfUEParametersUpdateApiImpl.h"
@@ -148,6 +149,9 @@ class UDMApiServer {
     m_updateEESubscriptionApiImpl =
         std::make_shared<UpdateEESubscriptionApiImpl>(
             m_router, udm_app_inst, m_address);
+    m_lCSPrivacySubscriptionDataRetrievalApiImpl =
+        std::make_shared<LCSPrivacySubscriptionDataRetrievalApiImpl>(
+            m_router, udm_app_inst, m_address);
   }
   void init(size_t thr = 1);
   void start();
@@ -201,6 +205,8 @@ class UDMApiServer {
   std::shared_ptr<CreateEESubscriptionApiImpl> m_createEESubscriptionApiImpl;
   std::shared_ptr<DeleteEESubscriptionApiImpl> m_deleteEESubscriptionApiImpl;
   std::shared_ptr<UpdateEESubscriptionApiImpl> m_updateEESubscriptionApiImpl;
+  std::shared_ptr<LCSPrivacySubscriptionDataRetrievalApiImpl>
+      m_lCSPrivacySubscriptionDataRetrievalApiImpl;
 
   std::string m_address;
 };

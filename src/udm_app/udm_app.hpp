@@ -160,6 +160,16 @@ class udm_app {
       oai::_3gpp::model::PlmnId plmn_id = {});
 
   /*
+   * Handle a request to get the LCS Privacy Subscription Data
+   * @param [const std::string&] supi: UE's SUPI
+   * @param [nlohmann::json&] response_data: response's info
+   * @param [uint32_t&] code: response's code
+   * @return void
+   */
+  void handle_lcs_privacy_data_retrieval(
+      const std::string& supi, nlohmann::json& response_data, uint32_t& code);
+
+  /*
    * Handle a request to get the SMF Selection Subscription Data
    * @param [const std::string&] supi: UE's SUPI
    * @param [nlohmann::json&] response_data: response's info

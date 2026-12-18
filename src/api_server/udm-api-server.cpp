@@ -95,6 +95,7 @@ void UDMApiServer::init(size_t thr) {
   m_createEESubscriptionApiImpl->init();
   m_deleteEESubscriptionApiImpl->init();
   m_updateEESubscriptionApiImpl->init();
+  m_lCSPrivacySubscriptionDataRetrievalApiImpl->init();
 }
 
 //------------------------------------------------------------------------------

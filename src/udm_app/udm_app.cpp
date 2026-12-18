@@ -647,6 +647,37 @@ void udm_app::handle_access_mobility_subscription_data_retrieval(
 }
 
 //------------------------------------------------------------------------------
+void udm_app::handle_lcs_privacy_data_retrieval(
+    const std::string& supi, nlohmann::json& response_data, uint32_t& code) {
+  std::string remote_uri =
+      udm_sbi_helper::get_udr_lcs_privacy_data_uri(supi);
+  std::string body("");
+  Logger::udm_sdm().debug("Remote URI: " + remote_uri);
+
+  oai::http::request http_request =
+      http_client_inst->prepare_json_request(remote_uri, body);
+  auto http_response = http_client_inst->send_http_request(
+      oai::common::sbi::method_e::GET, http_request);
+
+  try {
+    Logger::udm_sdm().debug(
+        "lcs-privacy-data: GET Response: " + http_response.body);
+    response_data = nlohmann::json::parse(http_response.body.c_str());
+  } catch (nlohmann::json::exception& e) {
+    Logger::udm_sdm().info("Could not get JSON content from UDR response");
+    code = oai::common::sbi::http_status_code::NOT_FOUND;
+    std::string problem_description = "User " + supi + " not found";
+    set_problem_details(
+        code, udm_protocol_application_error::USER_NOT_FOUND,
+        problem_description, response_data);
+    Logger::udm_sdm().warn(problem_description);
+    return;
+  }
+
+  code = http_response.status_code;
+}
+
+//------------------------------------------------------------------------------
 void udm_app::handle_amf_registration_for_3gpp_access(
     const std::string& ue_id,
     const oai::_3gpp::model::Amf3GppAccessRegistration&

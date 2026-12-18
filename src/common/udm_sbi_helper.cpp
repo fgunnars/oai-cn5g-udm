@@ -137,6 +137,16 @@ std::string udm_sbi_helper::get_auth_event_location(
 }
 
 //------------------------------------------------------------------------------
+std::string udm_sbi_helper::get_udr_lcs_privacy_data_uri(
+    const std::string& supi) {
+  std::string fmr_format_str = {};
+  udm_sbi_helper::get_fmt_format_form(
+      udm_sbi_helper::UdrDrPathSubscriptionDataLcsPrivacyData,
+      fmr_format_str);
+  return get_udr_uri_base() + fmt::format(fmr_format_str, supi);
+}
+
+//------------------------------------------------------------------------------
 std::string udm_sbi_helper::get_udr_uri_base() {
   return udm_cfg.udr_addr.uri_root + udm_sbi_helper::UdrDataRepositoryBase +
          udm_cfg.udr_addr.api_version;
